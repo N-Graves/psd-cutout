@@ -137,13 +137,17 @@ def make_deliverables(photo, matte, out_dir: str, stem: str, *,
                       tolerance: float = 0.4, corner_angle: float = 60.0,
                       path_name: str = "Clipping path", flatness: float = 0.2,
                       dpi: float | None = None, flat_source: str = "photo",
-                      jpeg_quality: int = 95) -> Result:
+                      jpeg_quality: int = 95, max_edge_px: float | None = None) -> Result:
     """Write the requested deliverables; return paths and measured fit.
 
     ``flat_source`` picks what the TIFF/JPEG show under their clipping path:
     ``"photo"`` (the untouched photo; the path does the cutting, which is
     what print and layout tools expect) or ``"composite"`` (the product on
     the background colour).
+
+    ``max_edge_px``: refuse, before writing anything, when the traced path is
+    further than this from the matte's edge anywhere (a noisy or blocky
+    matte gives a path nobody should be sent).
     """
     unknown = set(formats) - {"psd", "tif", "jpg"}
     if unknown:
@@ -166,6 +170,10 @@ def make_deliverables(photo, matte, out_dir: str, stem: str, *,
                  holes=sum(s.hole for s in subs), knots=sum(len(s.knots) for s in subs))
     res.edge = edge_error(subs, m)
     res.iou = area_iou(subs, m)
+    if max_edge_px is not None and res.edge["max_px"] > max_edge_px:
+        raise ValueError(
+            f"the traced path is up to {res.edge['max_px']:.2f} px from the matte's edge "
+            f"(limit {max_edge_px} px); clean up the matte or raise the limit")
     blocks = resources.build_resources(subs, w, h, path_name=path_name,
                                        clipping=True, flatness=flatness, dpi=dpi)
 

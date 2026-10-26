@@ -32,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dpi", type=float, help="resolution to record (default: the photo's, else 300)")
     ap.add_argument("--flat-source", choices=("photo", "composite"), default="photo",
                     help="what TIFF/JPEG show under the path (default: the untouched photo)")
+    ap.add_argument("--max-edge-px", type=float,
+                    help="refuse when the path strays further than this from the matte edge")
     a = ap.parse_args(argv)
     stem = a.stem or os.path.splitext(os.path.basename(a.photo))[0]
     try:
@@ -40,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
             formats=tuple(f.strip() for f in a.formats.split(",") if f.strip()),
             background=a.background, shadow=a.shadow, tolerance=a.tolerance,
             corner_angle=a.corner_angle, path_name=a.path_name, flatness=a.flatness,
-            dpi=a.dpi, flat_source=a.flat_source)
+            dpi=a.dpi, flat_source=a.flat_source, max_edge_px=a.max_edge_px)
     except (ValueError, OSError) as exc:
         print(f"psd-cutout: {exc}", file=sys.stderr)
         return 2

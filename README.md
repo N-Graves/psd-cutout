@@ -98,7 +98,7 @@ else:
 - **GIMP 3.2.4** (optional, `PSDC_GIMP=1`) opens the PSD and reports the
   layers, mask, hidden state, path, clipping-path name and flatness.
 - Golden bytes pin resource 2999, the path records and a tiny PSD.
-- `scripts/prove_guards.py` disables each of 19 guards in turn and checks
+- `scripts/prove_guards.py` disables each of 20 guards in turn and checks
   that a test fails each time.
 
 ```

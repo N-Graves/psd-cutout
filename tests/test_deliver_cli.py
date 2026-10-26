@@ -83,3 +83,12 @@ def test_gimp_reads_layers_mask_path_and_clipping_name(tmp_path, mug_like):
     assert got["paths"] == [{"name": "Clipping path", "strokes": 2}]
     assert got["clipping_path_parasite"] == "Clipping path"
     assert abs(got["clipping_path_flatness"] - 0.2) < 1e-4
+
+
+def test_a_path_too_far_from_the_matte_is_refused_before_writing(tmp_path, mug_like):
+    pp, mp, m, _ = mug_like
+    with pytest.raises(ValueError, match="from the matte"):
+        make_deliverables(pp, mp, str(tmp_path / "o"), "x", max_edge_px=0.01)
+    assert not (tmp_path / "o").exists()
+    r = make_deliverables(pp, mp, str(tmp_path / "o"), "x", max_edge_px=1.0, formats=("jpg",))
+    assert os.path.exists(r.files["jpg"])
