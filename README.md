@@ -12,7 +12,7 @@ from a background-removal job, without Photoshop:
   product out of the untouched photo.
 
 ```
-pip install psd-cutout          # numpy and Pillow only
+pip install git+https://github.com/N-Graves/psd-cutout   # numpy and Pillow only; not on PyPI yet
 psd-cutout photo.jpg matte.png -o out/ --shadow
 ```
 
