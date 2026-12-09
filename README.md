@@ -1,5 +1,7 @@
 # psd-cutout
 
+[![CI](https://github.com/N-Graves/psd-cutout/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/psd-cutout/actions/workflows/ci.yml)
+
 Turn a photo and a matte into the files a print or e-commerce client expects
 from a background-removal job, without Photoshop:
 
