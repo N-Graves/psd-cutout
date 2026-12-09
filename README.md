@@ -18,6 +18,17 @@ psd-cutout photo.jpg matte.png -o out/ --shadow
 
 The PSD also carries the path and the clipping-path marker.
 
+## Quick start
+
+Needs Python 3.10 or newer. Not on PyPI yet, so install from GitHub:
+
+```bash
+pip install git+https://github.com/N-Graves/psd-cutout.git
+psd-cutout photo.jpg matte.png -o out --shadow
+```
+
+That writes `out/photo.psd`, `out/photo.tif` and `out/photo.jpg`. `psd-cutout --help` lists every option (formats, background colour, path tolerance, DPI and more). The Python API is shown below.
+
 ## Why
 
 Clipping paths are a staple of product photography, and the open-source
@@ -137,6 +148,10 @@ These are the details that are easy to get wrong.
 - Images are limited to PSD's 30000 px per side; PSB is not written.
 - The PSD writer is minimal by design. It writes no ICC profile, no
   thumbnail and no layer groups.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
